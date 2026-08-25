@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jbm), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ink: #070709;
+  --color-coal: #0c0c10;
+  --color-panel: #101015;
+  --color-bone: #ebede6;
+  --color-dime: #8d9099;
+  --color-lime: #c9f24e;
+  --color-viol: #a58cff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: #070709;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #26262e;
+  border-radius: 8px;
+  border: 2px solid #0a0a0d;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a44;
+}
+
+/* ------------------------------- fixed grain ------------------------------- */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  animation: grain 9s steps(6) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-3%, 4%); }
+  80% { transform: translate(4%, -2%); }
+}
+
+/* --------------------------------- marquee --------------------------------- */
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------- hero floats ------------------------------- */
+.float-a {
+  animation: float-a 7s ease-in-out infinite;
+}
+.float-b {
+  animation: float-a 9s ease-in-out -2.5s infinite;
+}
+.float-c {
+  animation: float-a 8s ease-in-out -5s infinite;
+}
+@keyframes float-a {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(var(--tilt, 0deg));
+  }
+}
+
+.spin-slow {
+  animation: spin 46s linear infinite;
+}
+
+.wave-bar {
+  transform-origin: bottom;
+  animation: eq 1.6s ease-in-out infinite;
+}
+@keyframes eq {
+  0%, 100% {
+    transform: scaleY(0.24);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ----------------------------- pipeline travel ----------------------------- */
+.pulse-dot {
+  animation: travel 3.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes travel {
+  0% {
+    top: -2%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 102%;
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1.4s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ------------------------------ range sliders ------------------------------ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent, #c9f24e) 0%,
+    var(--accent, #c9f24e) var(--fill, 50%),
+    rgba(255, 255, 255, 0.09) var(--fill, 50%)
+  );
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent, #c9f24e);
+  border: 4px solid #0a0a0d;
+  box-shadow:
+    0 0 0 1.5px var(--accent, #c9f24e),
+    0 0 18px color-mix(in srgb, var(--accent, #c9f24e) 55%, transparent);
+  transition: transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent, #c9f24e);
+  border: 4px solid #0a0a0d;
+  box-shadow: 0 0 0 1.5px var(--accent, #c9f24e);
+  cursor: pointer;
+}
+
+/* -------------------------------- typography ------------------------------- */
+.outline-text {
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.08);
+  color: transparent;
+}
+
+.serif-i {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
